@@ -76,3 +76,6 @@ smailert-backend/rust/MAP.md
 
 # ---- local .node binaries ----
 *.node
+
+# ---- unused local folders ----
+smailert-backend/rattle/

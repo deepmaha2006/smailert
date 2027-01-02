@@ -147,8 +147,8 @@ const FS = (() => {
         try {
             res = await fetch(`/api${path}`, { method, headers, credentials: 'same-origin', keepalive: method === 'DELETE', body: form || (body !== undefined ? JSON.stringify(body) : undefined) });
         } catch (err) {
-            if (await connectionLost()) { toOffline(); throw new Error('Connection lost'); }
-            throw new Error('Request failed — please try again.');
+            if (await connectionLost()) { toOffline(); throw new Error('Connection lost', { cause: err }); }
+            throw new Error('Request failed — please try again.', { cause: err });
         }
         if (res.status === 401) { toLogin(); throw new Error('Session expired'); }
         const data = await res.json().catch(() => ({}));

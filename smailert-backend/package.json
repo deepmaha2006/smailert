@@ -15,7 +15,13 @@
     "check:scams": "node scripts/check-scams.js",
     "feeds": "node scripts/update-feeds.js"
   },
-  "keywords": ["phishing", "scam-detection", "sms", "gmail", "security"],
+  "keywords": [
+    "phishing",
+    "scam-detection",
+    "sms",
+    "gmail",
+    "security"
+  ],
   "author": "Deepesh Kumar Mahawar <smailert.detect.alert@gmail.com> (https://github.com/deepmaha2006)",
   "contributors": [
     {
@@ -30,9 +36,9 @@
     "@libsql/client": "^0.18.0",
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.2",
+    "dotenv": "^18.0.10",
     "express": "^5.1.0",
-    "helmet": "^8.1.0",
+    "helmet": "^9.0.0",
     "imapflow": "^2.5.0",
     "mailparser": "^3.9.39",
     "multer": "^2.0.2",
@@ -49,9 +55,9 @@
     "tesseract.js": false
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-security": "^3.0.1",
-    "globals": "^15.15.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-security": "^4.2.1",
+    "globals": "^17.15.1"
   }
 }

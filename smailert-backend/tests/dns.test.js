@@ -20,9 +20,8 @@ test('probeDns retry logic: EBUSY from lookup → resolves to nxdomain when reso
     const TRANSIENT_DNS_CODES = new Set(['EBUSY', 'EAI_AGAIN', 'ESERVFAIL']);
 
     function simulateProbe(lookupCode, resolverCode) {
-        let nxdomain = false;
         const e = Object.assign(new Error('simulated'), { code: lookupCode });
-        nxdomain = e.code === 'ENOTFOUND' || e.code === 'ENODATA';
+        let nxdomain = e.code === 'ENOTFOUND' || e.code === 'ENODATA';
         if (!nxdomain && TRANSIENT_DNS_CODES.has(e.code)) {
             const e2 = Object.assign(new Error('simulated resolver'), { code: resolverCode });
             nxdomain = e2.code === 'ENOTFOUND' || e2.code === 'ENODATA';
