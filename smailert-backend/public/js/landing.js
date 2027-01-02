@@ -20,6 +20,7 @@
 
     // ---- support form; its Cloudflare check starts when the form comes into view
     const form = $('support-form'), btn = form.querySelector('button[type="submit"]'), err = form.querySelector('[data-error]');
+    form.querySelector('[name="phone"]').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); });
     let check;
     new IntersectionObserver((seen, watch) => { if (seen.some(e => e.isIntersecting)) { watch.disconnect(); check ||= SmTurnstile.mount($('turnstile-support')); } }, { rootMargin: '200px' }).observe($('support'));
 
